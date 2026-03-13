@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bonita Piel Depilaciones | Concepción</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --blush: #E8C4B8;
+    --rose: #C97B6E;
+    --deep: #3D2B2B;
+    --muted: #8C7070;
+    --white: #FFFFFF;
+    --light: #F3EDE6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--deep);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,123,110,0.15);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--deep);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--rose); font-style: italic; }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 400;
+    color: var(--muted); text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rose); }
+
+  .nav-cta {
+    background: var(--rose);
+    color: var(--white) !important;
+    padding: 8px 20px;
+    border-radius: 40px;
+    font-size: 0.82rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.04em !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--deep) !important; color: var(--white) !important; }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 1.5px; background: var(--deep); transition: 0.3s; display: block; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 64px;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 4rem 5rem 5rem;
+    position: relative;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--light); border: 1px solid var(--blush);
+    border-radius: 40px; padding: 6px 16px;
+    font-size: 0.78rem; color: var(--rose); letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 2rem;
+    width: fit-content;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-tag::before { content: ''; width: 6px; height: 6px; background: var(--rose); border-radius: 50%; }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--deep);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero h1 em { font-style: italic; color: var(--rose); }
+
+  .hero-desc {
+    font-size: 1rem; line-height: 1.8;
+    color: var(--muted); max-width: 420px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s 0.2s ease both;
+    font-weight: 300;
+  }
+
+  .hero-buttons {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--rose); color: var(--white);
+    padding: 14px 32px; border-radius: 40px;
+    font-size: 0.88rem; font-weight: 500;
+    text-decoration: none; letter-spacing: 0.03em;
+    transition: background 0.25s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--deep); transform: translateY(-2px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--deep);
+    padding: 14px 32px; border-radius: 40px;
+    font-size: 0.88rem; font-weight: 400;
+    text-decoration: none; letter-spacing: 0.03em;
+    border: 1px solid rgba(61,43,43,0.2);
+    transition: border-color 0.25s, color 0.25s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--rose); color: var(--rose); transform: translateY(-2px); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    background: var(--light);
+    animation: fadeIn 1s 0.4s ease both;
+  }
+
+  .hero-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 1rem;
+    background: linear-gradient(135deg, #F3EDE6 0%, #EBD9D0 100%);
+  }
+
+  .hero-graphic {
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blush), var(--rose));
+    opacity: 0.3;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  .hero-graphic-2 {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: var(--rose);
+    opacity: 0.15;
+    position: absolute;
+    top: 30%; right: 20%;
+    animation: pulse 4s 1s ease-in-out infinite;
+  }
+
+  .hero-img-text {
+    position: relative; z-index: 2;
+    text-align: center;
+  }
+
+  .hero-img-text p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-style: italic;
+    color: var(--muted); margin-top: 8px;
+  }
+
+  .hero-img-icon { font-size: 3.5rem; }
+
+  .hero-stats {
+    position: absolute; bottom: 3rem; left: 3rem;
+    display: flex; gap: 2rem;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 600;
+    color: var(--deep); line-height: 1;
+  }
+  .stat-label { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 4px; }
+
+  /* SECTION STYLES */
+  section { padding: 6rem 5rem; }
+
+  .section-tag {
+    font-size: 0.75rem; font-weight: 500;
+    color: var(--rose); letter-spacing: 0.12em;
+    text-transform: uppercase; margin-bottom: 1rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300; line-height: 1.2;
+    color: var(--deep); margin-bottom: 1.5rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--rose); }
+
+  .section-desc {
+    font-size: 0.95rem; line-height: 1.9;
+    color: var(--muted); font-weight: 300;
+    max-width: 560px;
+  }
+
+  /* SERVICIOS */
+  #servicios { background: var(--white); }
+
+  .servicios-header {
+    text-align: center; margin-bottom: 4rem;
+  }
+
+  .servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  .servicio-card {
+    background: var(--cream);
+    border: 1px solid rgba(201,123,110,0.15);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .servicio-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--blush), var(--rose));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .servicio-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(61,43,43,0.08); border-color: var(--blush); }
+  .servicio-card:hover::before { transform: scaleX(1); }
+
+  .servicio-icon { font-size: 2rem; margin-bottom: 1.2rem; display: block; }
+
+  .servicio-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 600;
+    color: var(--deep); margin-bottom: 0.6rem;
+  }
+
+  .servicio-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+  .servicio-price {
+    margin-top: 1.5rem;
+    display: flex; align-items: baseline; gap: 4px;
+  }
+
+  .price-from { font-size: 0.75rem; color: var(--muted); }
+  .price-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 600; color: var(--rose);
+  }
+
+  /* AGENDA */
+  #agenda { background: var(--light); }
+
+  .agenda-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  .agenda-info { }
+
+  .agenda-steps { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .step {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+  }
+
+  .step-num {
+    width: 36px; height: 36px;
+    background: var(--rose); color: var(--white);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .step-text strong { font-size: 0.9rem; color: var(--deep); display: block; margin-bottom: 3px; }
+  .step-text span { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+
+  .agenda-form {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 2.5rem;
+    border: 1px solid rgba(201,123,110,0.15);
+    box-shadow: 0 8px 40px rgba(61,43,43,0.06);
+  }
+
+  .agenda-form h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 400;
+    color: var(--deep); margin-bottom: 1.8rem;
+  }
+
+  .form-group { margin-bottom: 1.2rem; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.78rem; font-weight: 500;
+    color: var(--muted); letter-spacing: 0.06em;
+    text-transform: uppercase; margin-bottom: 6px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid rgba(61,43,43,0.15);
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; color: var(--deep);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--rose); }
+
+  .form-group textarea { resize: vertical; min-height: 80px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-submit {
+    width: 100%;
+    background: var(--rose); color: var(--white);
+    border: none; padding: 14px;
+    border-radius: 40px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: background 0.25s, transform 0.2s;
+    margin-top: 0.5rem;
+  }
+
+  .form-submit:hover { background: var(--deep); transform: translateY(-2px); }
+
+  .form-whatsapp {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-top: 1rem;
+    color: var(--muted); font-size: 0.82rem;
+  }
+
+  .form-whatsapp a { color: var(--rose); text-decoration: none; font-weight: 500; }
+  .form-whatsapp a:hover { text-decoration: underline; }
+
+  /* TIENDA */
+  #tienda { background: var(--white); }
+
+  .tienda-header { margin-bottom: 4rem; }
+
+  .paquetes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  .paquete-card {
+    border: 1px solid rgba(201,123,110,0.2);
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+    background: var(--cream);
+  }
+
+  .paquete-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(61,43,43,0.08); }
+
+  .paquete-card.featured {
+    background: var(--deep);
+    border-color: var(--deep);
+  }
+
+  .paquete-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--rose); color: var(--white);
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 4px 16px; border-radius: 40px;
+  }
+
+  .paquete-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 600;
+    color: var(--deep); margin-bottom: 0.5rem;
+  }
+
+  .paquete-card.featured .paquete-name { color: var(--cream); }
+
+  .paquete-sesiones {
+    font-size: 0.8rem; color: var(--muted);
+    letter-spacing: 0.04em; margin-bottom: 1.5rem;
+  }
+
+  .paquete-card.featured .paquete-sesiones { color: var(--blush); }
+
+  .paquete-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 300;
+    color: var(--rose); line-height: 1; margin-bottom: 1.5rem;
+  }
+
+  .paquete-card.featured .paquete-price { color: var(--blush); }
+
+  .paquete-features { list-style: none; margin-bottom: 2rem; }
+
+  .paquete-features li {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.85rem; color: var(--muted);
+    padding: 5px 0;
+  }
+
+  .paquete-card.featured .paquete-features li { color: rgba(235,217,208,0.8); }
+
+  .paquete-features li::before {
+    content: '✓'; color: var(--rose);
+    font-weight: 600; font-size: 0.85rem;
+  }
+
+  .paquete-card.featured .paquete-features li::before { color: var(--blush); }
+
+  .btn-paquete {
+    width: 100%; display: block; text-align: center;
+    padding: 12px; border-radius: 40px;
+    font-size: 0.88rem; font-weight: 500;
+    text-decoration: none; letter-spacing: 0.03em;
+    transition: all 0.25s;
+    border: 1px solid var(--rose);
+    color: var(--rose);
+    background: transparent;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+  }
+
+  .btn-paquete:hover { background: var(--rose); color: var(--white); }
+
+  .paquete-card.featured .btn-paquete {
+    background: var(--rose); color: var(--white); border-color: var(--rose);
+  }
+
+  .paquete-card.featured .btn-paquete:hover { background: var(--blush); border-color: var(--blush); }
+
+  /* BLOG */
+  #blog { background: var(--light); }
+
+  .blog-header { margin-bottom: 3.5rem; }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  .blog-card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(201,123,110,0.12);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+
+  .blog-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(61,43,43,0.08); }
+
+  .blog-img {
+    height: 180px;
+    background: linear-gradient(135deg, var(--light), var(--blush));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+  }
+
+  .blog-content { padding: 1.5rem; }
+
+  .blog-tag {
+    font-size: 0.72rem; color: var(--rose); font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 0.5rem; display: block;
+  }
+
+  .blog-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 600;
+    color: var(--deep); margin-bottom: 0.6rem;
+    line-height: 1.3;
+  }
+
+  .blog-excerpt { font-size: 0.83rem; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+  .blog-date { font-size: 0.75rem; color: var(--muted); margin-top: 1rem; display: block; }
+
+  /* TESTIMONIOS */
+  #testimonios { background: var(--white); }
+
+  .testimonios-header { text-align: center; margin-bottom: 4rem; }
+
+  .testimonios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+  }
+
+  .testimonio-card {
+    background: var(--cream);
+    border-radius: 20px; padding: 2rem;
+    border: 1px solid rgba(201,123,110,0.12);
+  }
+
+  .stars { color: var(--rose); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 2px; }
+
+  .testimonio-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-style: italic;
+    color: var(--deep); line-height: 1.7; margin-bottom: 1.2rem;
+  }
+
+  .testimonio-author { font-size: 0.8rem; font-weight: 500; color: var(--muted); }
+
+  /* CONTACTO */
+  #contacto { background: var(--deep); }
+
+  .contacto-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  .contacto-info .section-tag { color: var(--blush); }
+
+  .contacto-info .section-title { color: var(--cream); }
+
+  .contacto-info .section-desc { color: rgba(235,217,208,0.6); }
+
+  .contacto-datos { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.2rem; }
+
+  .dato {
+    display: flex; gap: 1rem; align-items: center;
+  }
+
+  .dato-icon {
+    width: 42px; height: 42px;
+    background: rgba(201,123,110,0.2);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+
+  .dato-text strong { font-size: 0.78rem; color: var(--blush); display: block; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
+  .dato-text span { font-size: 0.9rem; color: rgba(235,217,208,0.8); }
+
+  .contacto-redes { margin-top: 2rem; display: flex; gap: 1rem; }
+
+  .red-btn {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 20px; border-radius: 40px;
+    font-size: 0.82rem; font-weight: 500;
+    text-decoration: none;
+    border: 1px solid rgba(201,123,110,0.3);
+    color: var(--blush);
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .red-btn:hover { background: rgba(201,123,110,0.15); border-color: var(--blush); }
+
+  .contacto-whatsapp {
+    background: linear-gradient(135deg, #1a3a2a, #0f2318);
+    border-radius: 24px; padding: 3rem;
+    text-align: center;
+    border: 1px solid rgba(37,211,102,0.2);
+  }
+
+  .wa-icon { font-size: 3.5rem; display: block; margin-bottom: 1rem; }
+
+  .contacto-whatsapp h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; color: #E8F5E9;
+    margin-bottom: 0.8rem;
+  }
+
+  .contacto-whatsapp p { font-size: 0.88rem; color: rgba(232,245,233,0.6); margin-bottom: 2rem; line-height: 1.7; }
+
+  .btn-whatsapp {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #25D366; color: #fff;
+    padding: 14px 32px; border-radius: 40px;
+    font-size: 0.9rem; font-weight: 500;
+    text-decoration: none;
+    transition: background 0.25s, transform 0.2s;
+  }
+
+  .btn-whatsapp:hover { background: #1ea855; transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: #2A1E1E;
+    padding: 3rem 5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; color: var(--cream);
+  }
+
+  .footer-logo span { color: var(--blush); font-style: italic; }
+
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 0.8rem; color: rgba(235,217,208,0.4); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--blush); }
+
+  .footer-copy { font-size: 0.75rem; color: rgba(235,217,208,0.3); width: 100%; text-align: center; }
+
+  /* WHATSAPP FLOTANTE */
+  .wa-float {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: #25D366; color: #fff;
+    width: 56px; height: 56px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    z-index: 200;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 30px rgba(37,211,102,0.5); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%,-50%) scale(1); }
+    50% { transform: translate(-50%,-50%) scale(1.08); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    section { padding: 4rem 2rem; }
+    nav { padding: 0 1.5rem; }
+
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex; flex-direction: column;
+      position: absolute; top: 64px; left: 0; right: 0;
+      background: var(--cream);
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--blush);
+      gap: 1.2rem;
+    }
+    .hamburger { display: flex; }
+
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 4rem 2rem; }
+    .hero-right { height: 300px; }
+    .hero-stats { bottom: 1.5rem; left: 1.5rem; }
+
+    .agenda-inner,
+    .contacto-inner { grid-template-columns: 1fr; gap: 3rem; }
+
+    footer { padding: 2.5rem 2rem; flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; flex-wrap: wrap; }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 2.4rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1rem; }
+    .stat-num { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Bonita <span>Piel</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#tienda">Paquetes</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#testimonios">Reseñas</a></li>
+    <li><a href="#agenda" class="nav-cta">Agendar hora</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-left">
+    <div class="hero-tag">Depilación Láser · Concepción</div>
+    <h1>Tu piel <em>merece</em><br>lo mejor</h1>
+    <p class="hero-desc">Tratamientos de depilación definitiva con tecnología de última generación. Resultados visibles desde la primera sesión, en un ambiente cálido y profesional.</p>
+    <div class="hero-buttons">
+      <a href="#agenda" class="btn-primary">Reservar hora →</a>
+      <a href="#servicios" class="btn-secondary">Ver tratamientos</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Clientas</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Satisfacción</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Años</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-placeholder">
+      <div class="hero-graphic"></div>
+      <div class="hero-graphic-2"></div>
+      <div class="hero-img-text">
+        <div class="hero-img-icon">🌸</div>
+        <p>Aquí va tu foto principal</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="servicios-header">
+    <span class="section-tag">Tratamientos</span>
+    <h2 class="section-title">Todo lo que necesitas<br>para tu <em>cuidado personal</em></h2>
+  </div>
+  <div class="servicios-grid">
+    <div class="servicio-card">
+      <span class="servicio-icon">✨</span>
+      <div class="servicio-name">Depilación Láser</div>
+      <p class="servicio-desc">Tecnología láser de última generación para eliminación permanente del vello. Apta para todo tipo de piel.</p>
+      <div class="servicio-price">
+        <span class="price-from">desde</span>
+        <span class="price-num">$25.000</span>
+      </div>
+    </div>
+    <div class="servicio-card">
+      <span class="servicio-icon">🌙</span>
+      <div class="servicio-name">Depilación Corporal</div>
+      <p class="servicio-desc">Tratamientos personalizados por zonas: axilas, piernas, bikini, rostro y mucho más.</p>
+      <div class="servicio-price">
+        <span class="price-from">desde</span>
+        <span class="price-num">$15.000</span>
+      </div>
+    </div>
+    <div class="servicio-card">
+      <span class="servicio-icon">💆‍♀️</span>
+      <div class="servicio-name">Tratamientos Faciales</div>
+      <p class="servicio-desc">Limpieza facial profunda, hidratación y tratamientos antiage para una piel radiante.</p>
+      <div class="servicio-price">
+        <span class="price-from">desde</span>
+        <span class="price-num">$30.000</span>
+      </div>
+    </div>
+    <div class="servicio-card">
+      <span class="servicio-icon">🧴</span>
+      <div class="servicio-name">Dermocosméticos</div>
+      <p class="servicio-desc">Productos profesionales recomendados por nuestras especialistas para cuidar tu piel en casa.</p>
+      <div class="servicio-price">
+        <span class="price-from">desde</span>
+        <span class="price-num">$18.000</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section id="agenda">
+  <div class="agenda-inner">
+    <div class="agenda-info">
+      <span class="section-tag">Reserva Online</span>
+      <h2 class="section-title">Agenda tu hora<br>en <em>minutos</em></h2>
+      <p class="section-desc">Sin esperas innecesarias. Elige el día y horario que más te acomode y confirmamos tu reserva por WhatsApp.</p>
+      <div class="agenda-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <strong>Elige tu tratamiento</strong>
+            <span>Selecciona el servicio o zona que deseas tratar.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <strong>Elige fecha y hora</strong>
+            <span>Escoge el horario disponible que mejor se adapte a ti.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <strong>Confirma tu reserva</strong>
+            <span>Te contactamos por WhatsApp para confirmar tu cita.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="agenda-form">
+      <h3>Reserva tu hora</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre</label>
+          <input type="text" placeholder="Tu nombre">
+        </div>
+        <div class="form-group">
+          <label>Teléfono</label>
+          <input type="tel" placeholder="+56 9 ···· ····">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Tratamiento</label>
+        <select>
+          <option value="">Selecciona un tratamiento</option>
+          <option>Depilación Láser — Zona pequeña</option>
+          <option>Depilación Láser — Zona mediana</option>
+          <option>Depilación Láser — Zona grande</option>
+          <option>Depilación Corporal</option>
+          <option>Tratamiento Facial</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Fecha preferida</label>
+          <input type="date">
+        </div>
+        <div class="form-group">
+          <label>Hora preferida</label>
+          <select>
+            <option>09:00 AM</option>
+            <option>10:00 AM</option>
+            <option>11:00 AM</option>
+            <option>12:00 PM</option>
+            <option>02:00 PM</option>
+            <option>03:00 PM</option>
+            <option>04:00 PM</option>
+            <option>05:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Mensaje (opcional)</label>
+        <textarea placeholder="¿Tienes alguna consulta o indicación especial?"></textarea>
+      </div>
+      <button class="form-submit" onclick="enviarAgenda()">Solicitar hora →</button>
+      <div class="form-whatsapp">
+        O escríbenos directamente por <a href="https://wa.me/56912345678">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIENDA -->
+<section id="tienda">
+  <div class="tienda-header">
+    <span class="section-tag">Paquetes</span>
+    <h2 class="section-title">Invierte en tu piel,<br>ahorra con nuestros <em>paquetes</em></h2>
+    <p class="section-desc" style="margin-top:1rem;">Combina sesiones y obtén descuentos exclusivos. Todos incluyen evaluación inicial gratuita.</p>
+  </div>
+  <div class="paquetes-grid">
+    <div class="paquete-card">
+      <div class="paquete-name">Inicio</div>
+      <div class="paquete-sesiones">3 sesiones · 1 zona</div>
+      <div class="paquete-price">$59.900</div>
+      <ul class="paquete-features">
+        <li>1 zona a elección</li>
+        <li>3 sesiones de láser</li>
+        <li>Evaluación inicial</li>
+        <li>Indicaciones post-sesión</li>
+      </ul>
+      <button class="btn-paquete" onclick="enviarWA('Paquete Inicio - 3 sesiones $59.900')">Contratar →</button>
+    </div>
+    <div class="paquete-card featured">
+      <div class="paquete-badge">Más popular</div>
+      <div class="paquete-name">Completo</div>
+      <div class="paquete-sesiones">6 sesiones · 2 zonas</div>
+      <div class="paquete-price">$99.900</div>
+      <ul class="paquete-features">
+        <li>2 zonas a elección</li>
+        <li>6 sesiones de láser</li>
+        <li>Evaluación inicial</li>
+        <li>Crema hidratante incluida</li>
+        <li>20% de descuento</li>
+      </ul>
+      <button class="btn-paquete" onclick="enviarWA('Paquete Completo - 6 sesiones $99.900')">Contratar →</button>
+    </div>
+    <div class="paquete-card">
+      <div class="paquete-name">Premium</div>
+      <div class="paquete-sesiones">8 sesiones · cuerpo completo</div>
+      <div class="paquete-price">$179.900</div>
+      <ul class="paquete-features">
+        <li>Cuerpo completo</li>
+        <li>8 sesiones de láser</li>
+        <li>Evaluación + seguimiento</li>
+        <li>Kit de cuidado incluido</li>
+        <li>30% de descuento</li>
+      </ul>
+      <button class="btn-paquete" onclick="enviarWA('Paquete Premium - Cuerpo completo $179.900')">Contratar →</button>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="blog-header">
+    <span class="section-tag">Blog</span>
+    <h2 class="section-title">Tips y cuidados<br>para tu <em>piel</em></h2>
+  </div>
+  <div class="blog-grid">
+    <div class="blog-card">
+      <div class="blog-img">🌿</div>
+      <div class="blog-content">
+        <span class="blog-tag">Cuidado de piel</span>
+        <div class="blog-title">¿Cómo preparar tu piel antes de una sesión de láser?</div>
+        <p class="blog-excerpt">Conoce los pasos esenciales para maximizar los resultados de tu depilación láser y proteger tu piel correctamente.</p>
+        <span class="blog-date">Marzo 2025</span>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-img">☀️</div>
+      <div class="blog-content">
+        <span class="blog-tag">Consejos</span>
+        <div class="blog-title">Sol y depilación láser: lo que debes saber</div>
+        <p class="blog-excerpt">El sol puede afectar tus resultados. Te explicamos cuándo evitar la exposición solar y cómo proteger tu piel.</p>
+        <span class="blog-date">Febrero 2025</span>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-img">💧</div>
+      <div class="blog-content">
+        <span class="blog-tag">Hidratación</span>
+        <div class="blog-title">La hidratación que tu piel necesita después del láser</div>
+        <p class="blog-excerpt">Descubre qué productos y rutinas usar después de cada sesión para mantener tu piel suave e hidratada.</p>
+        <span class="blog-date">Enero 2025</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section id="testimonios">
+  <div class="testimonios-header">
+    <span class="section-tag">Reseñas</span>
+    <h2 class="section-title">Lo que dicen<br>nuestras <em>clientas</em></h2>
+  </div>
+  <div class="testimonios-grid">
+    <div class="testimonio-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonio-text">"Excelente atención desde el primer momento. Los resultados son increíbles y el ambiente es muy cómodo y tranquilo."</p>
+      <div class="testimonio-author">— Valentina R.</div>
+    </div>
+    <div class="testimonio-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonio-text">"Llevaba años queriendo hacer depilación láser y me arrepiento de no haberlo hecho antes. La profesional es muy amable y explica todo."</p>
+      <div class="testimonio-author">— Camila M.</div>
+    </div>
+    <div class="testimonio-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonio-text">"Precios muy accesibles y resultados reales. Desde la tercera sesión noté una reducción enorme del vello. 100% recomendada."</p>
+      <div class="testimonio-author">— Daniela F.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contacto-inner">
+    <div class="contacto-info">
+      <span class="section-tag">Contacto</span>
+      <h2 class="section-title">¿Tienes<br><em>preguntas?</em></h2>
+      <p class="section-desc">Estamos aquí para ayudarte. Escríbenos o visítanos en nuestro centro de depilaciones.</p>
+      <div class="contacto-datos">
+        <div class="dato">
+          <div class="dato-icon">📍</div>
+          <div class="dato-text">
+            <strong>Dirección</strong>
+            <span>Tu dirección, Concepción</span>
+          </div>
+        </div>
+        <div class="dato">
+          <div class="dato-icon">🕐</div>
+          <div class="dato-text">
+            <strong>Horario</strong>
+            <span>Lun – Sáb: 9:00 – 19:00 hrs</span>
+          </div>
+        </div>
+        <div class="dato">
+          <div class="dato-icon">📱</div>
+          <div class="dato-text">
+            <strong>Teléfono</strong>
+            <span>+56 9 XXXX XXXX</span>
+          </div>
+        </div>
+        <div class="dato">
+          <div class="dato-icon">📧</div>
+          <div class="dato-text">
+            <strong>Email</strong>
+            <span>contacto@bonitapiel.cl</span>
+          </div>
+        </div>
+      </div>
+      <div class="contacto-redes">
+        <a href="#" class="red-btn">📸 Instagram</a>
+        <a href="#" class="red-btn">👤 Facebook</a>
+      </div>
+    </div>
+    <div class="contacto-whatsapp">
+      <span class="wa-icon">💬</span>
+      <h3>Escríbenos ahora</h3>
+      <p>Respondemos de lunes a sábado entre las 9:00 y las 19:00 hrs. ¡Te atendemos con gusto!</p>
+      <a href="https://wa.me/56912345678?text=Hola!%20Me%20gustar%C3%ADa%20obtener%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20servicios." class="btn-whatsapp" target="_blank">
+        <span>💬</span> Escribir por WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Bonita <span>Piel</span> Depilaciones</div>
+  <div class="footer-links">
+    <a href="#inicio">Inicio</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#tienda">Paquetes</a>
+    <a href="#blog">Blog</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <div class="footer-copy">© 2025 Bonita Piel Depilaciones · Concepción, Chile</div>
+</footer>
+
+<!-- WHATSAPP FLOTANTE -->
+<a href="https://wa.me/56912345678" class="wa-float" target="_blank" title="WhatsApp">💬</a>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  function enviarAgenda() {
+    const nombre = document.querySelector('input[type="text"]').value;
+    const tel = document.querySelector('input[type="tel"]').value;
+    const tratamiento = document.querySelector('select').value;
+    if (!nombre || !tel || !tratamiento) {
+      alert('Por favor completa tu nombre, teléfono y tratamiento.');
+      return;
+    }
+    const msg = encodeURIComponent(`¡Hola! Quiero reservar una hora.\nNombre: ${nombre}\nTeléfono: ${tel}\nTratamiento: ${tratamiento}`);
+    window.open(`https://wa.me/56912345678?text=${msg}`, '_blank');
+  }
+
+  function enviarWA(paquete) {
+    const msg = encodeURIComponent(`¡Hola! Me interesa el ${paquete}. ¿Podrían darme más información?`);
+    window.open(`https://wa.me/56912345678?text=${msg}`, '_blank');
+  }
+
+  // Animación suave al hacer scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.servicio-card, .paquete-card, .blog-card, .testimonio-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
